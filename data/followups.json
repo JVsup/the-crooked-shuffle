@@ -1,0 +1,50 @@
+{
+  "one_off_deck_sizes": "even sizes from 4 through 64",
+  "one_off_cases": 1023,
+  "one_off_returns_in_first_clean_period": [
+    [
+      4,
+      2,
+      1
+    ]
+  ],
+  "first_full_return_by_literal_replay_240_cards_slot_101": 421260,
+  "power_of_two_family_by_literal_replay": [
+    {
+      "cards": 8,
+      "first_slot": 6,
+      "clean": 3,
+      "faulty": 6
+    },
+    {
+      "cards": 32,
+      "first_slot": 10,
+      "clean": 5,
+      "faulty": 30
+    },
+    {
+      "cards": 128,
+      "first_slot": 18,
+      "clean": 7,
+      "faulty": 84
+    },
+    {
+      "cards": 512,
+      "first_slot": 34,
+      "clean": 9,
+      "faulty": 180
+    },
+    {
+      "cards": 2048,
+      "first_slot": 66,
+      "clean": 11,
+      "faulty": 330
+    },
+    {
+      "cards": 8192,
+      "first_slot": 130,
+      "clean": 13,
+      "faulty": 546
+    }
+  ]
+}
