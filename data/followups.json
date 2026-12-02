@@ -9,6 +9,12 @@
     ]
   ],
   "first_full_return_by_literal_replay_240_cards_slot_101": 421260,
+  "adjacent_repair_and_speedup_checks": {
+    "cases_checked": 16383,
+    "earlier_mirrored_repairs": 6637,
+    "deck_sizes_admitting_a_speedup": 24,
+    "shortening_faults": 272
+  },
   "power_of_two_family_by_literal_replay": [
     {
       "cards": 8,
