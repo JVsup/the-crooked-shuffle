@@ -119,6 +119,9 @@ input[type="range"] { display: block; width: 100%; height: 1.4rem; margin: .45re
 .mini-card.warm { color: #a92c20; }
 .mini-card.fault { box-shadow: inset 0 -.3rem #dd6545; border-color: #f19a77; }
 .mini-card .pip { font-family: Georgia, serif; font-size: .9em; }
+.mini-card.playing-card { height: auto; aspect-ratio: .86; max-height: 4.8rem; }
+.playing-card .rank { position: absolute; top: .22em; left: .28em; font-size: .86em; }
+.playing-card .pip { position: absolute; top: 53%; left: 52%; transform: translate(-50%, -40%); font-size: 1.5em; }
 .deck.dense { gap: .18rem; }
 .deck.dense .mini-card { height: 1.55rem; font-size: .8rem; border-radius: .08rem; }
 .deck.small .mini-card { max-width: 6rem; height: clamp(4rem, 6.2vw, 6.3rem); font: 2.2rem var(--serif); }
@@ -187,11 +190,23 @@ input[type="range"] { display: block; width: 100%; height: 1.4rem; margin: .45re
 .note-list summary::after { content: "+"; margin-left: auto; font-size: 1.55rem; font-weight: 350; padding-left: .5rem; }
 .note-list details[open] summary::after { content: "−"; }
 .note-suit { flex: 0 0 1.7rem; text-align: center; font: 1.7rem Georgia, serif; color: var(--red); }
-.note-list details:nth-child(2) .note-suit { color: var(--ink); }
+.note-list details:nth-child(2) .note-suit, .note-list details:nth-child(3) .note-suit { color: var(--ink); }
 .note-list h3 { font-size: clamp(1.72rem, 2.65vw, 2.45rem); letter-spacing: -.025em; line-height: 1.05; }
 .note-body { max-width: 52rem; padding: 0 1rem 1.55rem 2.9rem; }
 .note-body p + p { margin-top: .65rem; }
 .note-body .text-link { display: inline-block; margin-top: .75rem; }
+.repair-bench { border: 1px solid var(--rule); padding: 1rem; margin-top: 1rem; max-width: 33rem; background: var(--sheet); }
+.repair-heading, .repair-row, .repair-actions { display: flex; align-items: center; gap: .6rem; }
+.repair-heading { justify-content: space-between; padding-bottom: .65rem; border-bottom: 1px solid var(--rule); margin-bottom: .7rem; }
+.repair-heading > span { font-size: .82rem; color: var(--muted); }
+.repair-row { margin-block: .4rem; }
+.repair-row > span { flex: 0 0 5.8rem; font-size: .9rem; }
+.letter-deck { display: flex; gap: .25rem; flex: 1; }
+.letter-deck span { flex: 1; max-width: 2.45rem; text-align: center; padding: .18rem 0; border: 1px solid #bec1b3; border-radius: .15rem; background: var(--paper); font: 1.45rem/1.3 var(--serif); }
+.letter-deck .different { border-color: var(--red); box-shadow: inset 0 -.16rem var(--red); }
+.repair-actions { flex-wrap: wrap; margin-top: .75rem; gap: .3rem; }
+.repair-actions .button { padding: .43rem .62rem; font-size: .85rem; }
+#repair-status { margin-top: .7rem; font-size: .91rem; }
 code { font: .89em var(--mono); background: #e9e8dd; padding: .07em .2em; }
 .notebook-bar { margin-top: 2rem; }
 .notebook-bar p { font-size: .95rem; color: var(--muted); margin-top: .35rem; }
@@ -210,6 +225,9 @@ code { font: .89em var(--mono); background: #e9e8dd; padding: .07em .2em; }
 .reading article h3 { font: 650 1.04rem/1.4 var(--sans); margin: 1.6rem 0 .45rem; }
 .reading article p, .reading article ol { margin: .7rem 0; }
 .reading article a { color: var(--red); text-underline-offset: .18rem; }
+.reading article .button { color: var(--ink); }
+.reading pre { overflow: auto; padding: 1rem; background: #e9e9df; border-left: 3px solid var(--red); }
+.reading pre code { background: transparent; padding: 0; }
 .reading ol { padding-left: 1.4rem; }
 .reading li + li { margin-top: .45rem; }
 .reading .part { border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 1.5rem; }

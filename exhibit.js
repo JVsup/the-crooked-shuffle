@@ -33,12 +33,16 @@
     tile.dataset.card = card + 1;
     if (size === 52) {
       const suit = Math.floor(card / 13);
+      tile.classList.add("playing-card");
       if (suit % 2) tile.classList.add("warm");
       const ranks = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
+      const rank = document.createElement("span");
+      rank.className = "rank";
+      rank.textContent = ranks[card % 13];
       const pip = document.createElement("span");
       pip.className = "pip";
       pip.textContent = ["♠", "♥", "♣", "♦"][suit];
-      tile.append(ranks[card % 13], pip);
+      tile.append(rank, pip);
     } else {
       tile.textContent = card + 1;
     }
@@ -63,7 +67,7 @@
     const count = home + " of " + model.size + " cards home";
     byId("pass-count").textContent = number(pass);
     byId("home-count").textContent = count;
-    byId("deck-order").textContent = "Original card numbers, from the top of the deck: " +
+    byId("deck-order").textContent = "Original card numbers from the top down — " +
                                      order.map(card => card + 1).join(", ") + ".";
     byId("reset").disabled = pass === 0;
     if (announce) byId("machine-status").textContent = "Pass " + number(pass) + ". " + count + ".";
@@ -328,4 +332,61 @@
     button.addEventListener("click", () => setClocks(Number(button.dataset.clockPass)));
   });
   setClocks(3540);
+
+  const repairModel = CrookedShuffle.machine(6, 2);
+  let repairPass, cleanLine, slipLine;
+  function differingSlots() {
+    return cleanLine.map((card, i) => card === slipLine[i] ? -1 : i).filter(i => i >= 0);
+  }
+  function renderRepair() {
+    const differences = differingSlots();
+    const adjacent = differences.length === 2 && differences[1] === differences[0] + 1;
+    byId("repair-pass").textContent = number(repairPass);
+    for (const [id, label, order] of [["clean-line", "Clean", cleanLine], ["slip-line", "Slipped", slipLine]]) {
+      const letters = order.map(card => "ABCDEF"[card]);
+      byId(id).setAttribute("aria-label", label + " deck order " + letters.join(" "));
+      byId(id).replaceChildren(...letters.map((letter, i) => {
+        const card = document.createElement("span");
+        card.textContent = letter;
+        if (id === "slip-line" && differences.includes(i)) card.className = "different";
+        return card;
+      }));
+    }
+    byId("repair-swap").disabled = repairPass === 1 || !adjacent;
+    byId("repair-reset").disabled = repairPass === 1;
+    let status;
+    if (repairPass === 1) status = "The fault just happened. Give the decks their first clean weave.";
+    else if (!differences.length) status = cleanLine.every((card, i) => card === i) ?
+      "All six cards are home in both decks." : "The decks match. They will stay in step on every clean weave.";
+    else {
+      const slots = differences.map(i => i + 1).join(" and ");
+      status = adjacent ? "Slots " + slots + " are neighbors again. One swap here will repair the slip." :
+                          "The misplaced cards are in slots " + slots + ". Keep weaving until they meet.";
+    }
+    byId("repair-status").textContent = status;
+  }
+  function resetRepair() {
+    repairPass = 1;
+    cleanLine = CrookedShuffle.deckAt(repairModel, "perfect", 1);
+    slipLine = CrookedShuffle.deckAt(repairModel, "once", 1);
+    renderRepair();
+  }
+  function weaveSix(deck) {
+    const result = Array(6);
+    deck.forEach((card, i) => { result[repairModel.clean.destination[i]] = card; });
+    return result;
+  }
+  byId("repair-step").addEventListener("click", () => {
+    repairPass++;
+    cleanLine = weaveSix(cleanLine);
+    slipLine = weaveSix(slipLine);
+    renderRepair();
+  });
+  byId("repair-swap").addEventListener("click", () => {
+    const [a, b] = differingSlots();
+    if (repairPass > 1 && b === a + 1) [slipLine[a], slipLine[b]] = [slipLine[b], slipLine[a]];
+    renderRepair();
+  });
+  byId("repair-reset").addEventListener("click", resetRepair);
+  resetRepair();
 })();
