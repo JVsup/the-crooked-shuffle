@@ -1,0 +1,308 @@
+{
+  "min_cards": 4,
+  "max_cards": 256,
+  "even_deck_sizes": 127,
+  "tested_faults": 16383,
+  "literal_return_checks_including_controls": 140,
+  "outcomes": {
+    "equal": 33,
+    "longer": 16078,
+    "shorter": 272
+  },
+  "52_card_histogram": {
+    "16": 41,
+    "40": 4,
+    "56": 2,
+    "72": 2,
+    "120": 2
+  },
+  "largest_ratio": "3540",
+  "largest_ratio_cases": [
+    {
+      "cards": 240,
+      "first_slot": 101,
+      "clean_period": 119,
+      "fault_period": 421260,
+      "operation": "split",
+      "before": "119",
+      "after": "59+60",
+      "longest_cycle": 119
+    },
+    {
+      "cards": 240,
+      "first_slot": 139,
+      "clean_period": 119,
+      "fault_period": 421260,
+      "operation": "split",
+      "before": "119",
+      "after": "59+60",
+      "longest_cycle": 119
+    }
+  ],
+  "smallest_ratio": "1/2",
+  "smallest_ratio_cases": [
+    {
+      "cards": 4,
+      "first_slot": 2,
+      "clean_period": 2,
+      "fault_period": 1,
+      "operation": "split",
+      "before": "2",
+      "after": "1+1",
+      "longest_cycle": 1
+    },
+    {
+      "cards": 6,
+      "first_slot": 3,
+      "clean_period": 4,
+      "fault_period": 2,
+      "operation": "split",
+      "before": "4",
+      "after": "2+2",
+      "longest_cycle": 2
+    },
+    {
+      "cards": 12,
+      "first_slot": 6,
+      "clean_period": 10,
+      "fault_period": 5,
+      "operation": "split",
+      "before": "10",
+      "after": "5+5",
+      "longest_cycle": 5
+    },
+    {
+      "cards": 14,
+      "first_slot": 7,
+      "clean_period": 12,
+      "fault_period": 6,
+      "operation": "split",
+      "before": "12",
+      "after": "6+6",
+      "longest_cycle": 6
+    },
+    {
+      "cards": 20,
+      "first_slot": 10,
+      "clean_period": 18,
+      "fault_period": 9,
+      "operation": "split",
+      "before": "18",
+      "after": "9+9",
+      "longest_cycle": 9
+    },
+    {
+      "cards": 30,
+      "first_slot": 15,
+      "clean_period": 28,
+      "fault_period": 14,
+      "operation": "split",
+      "before": "28",
+      "after": "14+14",
+      "longest_cycle": 14
+    },
+    {
+      "cards": 38,
+      "first_slot": 19,
+      "clean_period": 36,
+      "fault_period": 18,
+      "operation": "split",
+      "before": "36",
+      "after": "18+18",
+      "longest_cycle": 18
+    },
+    {
+      "cards": 54,
+      "first_slot": 27,
+      "clean_period": 52,
+      "fault_period": 26,
+      "operation": "split",
+      "before": "52",
+      "after": "26+26",
+      "longest_cycle": 26
+    },
+    {
+      "cards": 60,
+      "first_slot": 30,
+      "clean_period": 58,
+      "fault_period": 29,
+      "operation": "split",
+      "before": "58",
+      "after": "29+29",
+      "longest_cycle": 29
+    },
+    {
+      "cards": 62,
+      "first_slot": 31,
+      "clean_period": 60,
+      "fault_period": 30,
+      "operation": "split",
+      "before": "60",
+      "after": "30+30",
+      "longest_cycle": 30
+    },
+    {
+      "cards": 68,
+      "first_slot": 34,
+      "clean_period": 66,
+      "fault_period": 33,
+      "operation": "split",
+      "before": "66",
+      "after": "33+33",
+      "longest_cycle": 33
+    },
+    {
+      "cards": 84,
+      "first_slot": 42,
+      "clean_period": 82,
+      "fault_period": 41,
+      "operation": "split",
+      "before": "82",
+      "after": "41+41",
+      "longest_cycle": 41
+    },
+    {
+      "cards": 102,
+      "first_slot": 51,
+      "clean_period": 100,
+      "fault_period": 50,
+      "operation": "split",
+      "before": "100",
+      "after": "50+50",
+      "longest_cycle": 50
+    },
+    {
+      "cards": 108,
+      "first_slot": 54,
+      "clean_period": 106,
+      "fault_period": 53,
+      "operation": "split",
+      "before": "106",
+      "after": "53+53",
+      "longest_cycle": 53
+    },
+    {
+      "cards": 132,
+      "first_slot": 66,
+      "clean_period": 130,
+      "fault_period": 65,
+      "operation": "split",
+      "before": "130",
+      "after": "65+65",
+      "longest_cycle": 65
+    },
+    {
+      "cards": 140,
+      "first_slot": 70,
+      "clean_period": 138,
+      "fault_period": 69,
+      "operation": "split",
+      "before": "138",
+      "after": "69+69",
+      "longest_cycle": 69
+    },
+    {
+      "cards": 150,
+      "first_slot": 75,
+      "clean_period": 148,
+      "fault_period": 74,
+      "operation": "split",
+      "before": "148",
+      "after": "74+74",
+      "longest_cycle": 74
+    },
+    {
+      "cards": 164,
+      "first_slot": 82,
+      "clean_period": 162,
+      "fault_period": 81,
+      "operation": "split",
+      "before": "162",
+      "after": "81+81",
+      "longest_cycle": 81
+    },
+    {
+      "cards": 174,
+      "first_slot": 87,
+      "clean_period": 172,
+      "fault_period": 86,
+      "operation": "split",
+      "before": "172",
+      "after": "86+86",
+      "longest_cycle": 86
+    },
+    {
+      "cards": 180,
+      "first_slot": 90,
+      "clean_period": 178,
+      "fault_period": 89,
+      "operation": "split",
+      "before": "178",
+      "after": "89+89",
+      "longest_cycle": 89
+    },
+    {
+      "cards": 182,
+      "first_slot": 91,
+      "clean_period": 180,
+      "fault_period": 90,
+      "operation": "split",
+      "before": "180",
+      "after": "90+90",
+      "longest_cycle": 90
+    },
+    {
+      "cards": 198,
+      "first_slot": 99,
+      "clean_period": 196,
+      "fault_period": 98,
+      "operation": "split",
+      "before": "196",
+      "after": "98+98",
+      "longest_cycle": 98
+    },
+    {
+      "cards": 212,
+      "first_slot": 106,
+      "clean_period": 210,
+      "fault_period": 105,
+      "operation": "split",
+      "before": "210",
+      "after": "105+105",
+      "longest_cycle": 105
+    },
+    {
+      "cards": 228,
+      "first_slot": 114,
+      "clean_period": 226,
+      "fault_period": 113,
+      "operation": "split",
+      "before": "226",
+      "after": "113+113",
+      "longest_cycle": 113
+    }
+  ],
+  "largest_period": 421260,
+  "largest_period_cases": [
+    {
+      "cards": 240,
+      "first_slot": 101,
+      "clean_period": 119,
+      "fault_period": 421260,
+      "operation": "split",
+      "before": "119",
+      "after": "59+60",
+      "longest_cycle": 119
+    },
+    {
+      "cards": 240,
+      "first_slot": 139,
+      "clean_period": 119,
+      "fault_period": 421260,
+      "operation": "split",
+      "before": "119",
+      "after": "59+60",
+      "longest_cycle": 119
+    }
+  ]
+}
